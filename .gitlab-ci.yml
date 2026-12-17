@@ -82,6 +82,9 @@ deploy_dev_package:
       artifacts: true
   before_script: # Override to skip processing nonexistent tarball file
     - !reference [.npm_based_job_base, before_script]
+    # `pnpm --recursive publish` skips a package whose manifest version the registry already has, and decides
+    # that before any prepack script runs: give the manifests the version of the build first
+    - node scripts/sync-workspace-versions.mjs
 
 deploy_production_public_npm:
   stage: deploy
